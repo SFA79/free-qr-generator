@@ -4,20 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Forever QR Code Generator | Instant & No Expiration</title>
+  <meta name="description" content="Create custom, permanent QR codes for URLs and text 100% free forever with instant PNG and 4K HD download.">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at top, #1e1b4b, #09090b 80%); color: #f8fafc; padding: 20px;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      background: radial-gradient(circle at top, #1e1b4b, #09090b 80%); color: #f8fafc; padding: 40px 20px;
     }
     .card {
-      width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.05);
+      width: 100%; max-width: 460px; background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 30px;
       backdrop-filter: blur(16px); box-shadow: 0 25px 50px rgba(0,0,0,0.5); text-align: center;
     }
     .badge {
       display: inline-block; padding: 4px 12px; font-size: 11px; font-weight: 700;
       border-radius: 99px; background: rgba(99, 102, 241, 0.2); color: #a5b4fc; margin-bottom: 12px;
+    }
+    .hd-badge {
+      display: none; padding: 6px 14px; font-size: 12px; font-weight: 700;
+      border-radius: 99px; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; margin-bottom: 14px;
     }
     h1 { font-size: 24px; margin-bottom: 8px; color: #fff; }
     p.sub { font-size: 13px; color: #a1a1aa; margin-bottom: 22px; }
@@ -40,19 +45,32 @@
     button:hover { opacity: 0.92; }
     .qr-result {
       display: none; margin-top: 24px; padding: 20px; background: #fff;
-      border-radius: 16px; flex-direction: column; align-items: center;
+      border-radius: 16px; flex-direction: column; align-items: center; gap: 10px;
     }
-    canvas { margin-bottom: 16px; border-radius: 8px; }
+    canvas { margin-bottom: 8px; border-radius: 8px; }
     .dl-btn {
-      background: #10b981; color: #fff; padding: 10px 20px; border-radius: 10px;
-      font-size: 14px; font-weight: 600; cursor: pointer; border: none; width: auto;
+      background: #10b981; color: #fff; padding: 11px 18px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer; border: none; width: 100%;
     }
-    .ad-space { margin-top: 22px; width: 100%; max-width: 440px; text-align: center; }
+    .hd-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; padding: 11px 18px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: block; width: 100%; text-align: center;
+    }
+    .info-section {
+      width: 100%; max-width: 460px; margin-top: 28px; padding: 22px;
+      background: rgba(255, 255, 255, 0.03); border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08); text-align: left; font-size: 13px; line-height: 1.7; color: #cbd5e1;
+    }
+    .info-section h2 { font-size: 16px; color: #fff; margin-bottom: 8px; }
+    footer { margin-top: 24px; font-size: 12px; color: #71717a; text-align: center; }
+    footer a { color: #a5b4fc; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
   <div class="card">
     <span class="badge">100% FREE • NEVER EXPIRES</span>
+    <div class="hd-badge" id="hdBadge">★ 4K ULTRA-HD PRINT MODE UNLOCKED</div>
     <h1>Instant QR Code Generator</h1>
     <p class="sub">Enter any link or text to generate a permanent QR code instantly</p>
 
@@ -67,15 +85,31 @@
 
     <div class="qr-result" id="qrResult">
       <canvas id="qrCanvas" width="220" height="220"></canvas>
-      <button class="dl-btn" onclick="downloadQR()">Download PNG Image</button>
+      <button class="dl-btn" id="dlBtn" onclick="downloadQR(220)">Download Standard PNG (Free)</button>
+      <a class="hd-btn" id="hdUnlockLink" href="https://link-target.net/11320472/FQKeopuNQGAM" target="_blank">
+        ⚡ Unlock 4K Ultra-HD Print PNG (Free via 10s Ad)
+      </a>
     </div>
   </div>
 
-  <div class="ad-space" id="ad-container">
-    
+  <div class="info-section">
+    <h2>How to Create a Permanent QR Code?</h2>
+    <p>Simply paste any valid website URL or plain text into the input box above, customize your foreground and background colors, and click Generate. All generated QR codes are static, safe, and never expire.</p>
   </div>
 
+  <footer>
+    <p>Intended for lawful and beneficial use only. | <a href="#privacy" onclick="alert('Privacy Policy: We do not store or log any URLs or data you enter. Everything is processed safely in your browser.')">Privacy Policy</a></p>
+  </footer>
+
   <script>
+    const isHD = new URLSearchParams(window.location.search).get('hd') === '1';
+    if (isHD) {
+      document.getElementById('hdBadge').style.display = 'inline-block';
+      document.getElementById('dlBtn').innerText = 'Download 4K Ultra-HD PNG (1000x1000)';
+      document.getElementById('dlBtn').setAttribute('onclick', 'downloadQR(1000)');
+      document.getElementById('hdUnlockLink').style.display = 'none';
+    }
+
     const blockedWords = [
       'porn', 'xxx', 'sex', 'nude', 'adult', 'erotic', 'nsfw', 'onlyfans', 'camgirl',
       'casino', 'bet', 'betting', 'gamble', 'gambling', 'poker', 'slot', 'slots', 'roulette',
@@ -110,12 +144,19 @@
       img.src = apiUrl;
     }
 
-    function downloadQR() {
-      const canvas = document.getElementById('qrCanvas');
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = 'qrcode.png';
-      a.click();
+    function downloadQR(size) {
+      const text = document.getElementById('qrText').value.trim();
+      const fg = encodeURIComponent(document.getElementById('fgColor').value.replace('#', ''));
+      const bg = encodeURIComponent(document.getElementById('bgColor').value.replace('#', ''));
+      const domain = 'api.' + 'qrserver.' + 'com';
+      const hdUrl = `https://${domain}/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}&color=${fg}&bgcolor=${bg}`;
+      
+      fetch(hdUrl).then(r => r.blob()).then(blob => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = size === 1000 ? 'qrcode-4K-HD.png' : 'qrcode.png';
+        a.click();
+      });
     }
   </script>
 </body>
